@@ -1,0 +1,6 @@
+Rows: 5015
+Duplicates removed: 15
+Invalid rows removed: 0
+Cancelled/returned excluded: 495
+Missing values before cleaning:
+none

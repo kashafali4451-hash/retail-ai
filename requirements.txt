@@ -1,0 +1,8 @@
+pandas
+matplotlib
+chromadb
+pypdf
+python-docx
+streamlit
+anthropic
+tokenizers<1.0

@@ -1,0 +1,85 @@
+Q: Which product generated the highest revenue?
+[Manager -> Data Analyst Agent]
+Total revenue after discounts: PKR 96,508,360 (before: PKR 107,295,600)
+Highest revenue product: Cooler (PKR 24,508,150)
+
+Top 5:
+              quantity     gross     revenue
+product_name                                
+Cooler            1163  27330500  24508150.0
+Air Fryer         1096  18851200  16989300.0
+Headphones        1120   9968000   8948950.0
+Fan               1109   9426500   8521250.0
+Webcam            1124   8205200   7394535.0
+
+Monthly revenue (PKR):
+order_date
+2026-01    16068925.0
+2026-02    14758945.0
+2026-03    16815095.0
+2026-04    15413310.0
+2026-05    16411805.0
+2026-06    17040280.0
+Freq: M
+
+Q: Which product received the most defect complaints?
+[Manager -> Classification Agent]
+Review categories:
+category
+Positive Feedback    639
+Delivery             190
+Product Defect       184
+Billing              102
+Order Fulfillment     85
+
+Most defect complaints: Earbuds (37)
+Highest defect rates:
+              defects  reviews  defect_rate_%  per_100_units
+product_name                                                
+Earbuds            37      112           33.0           3.21
+Mouse              20       97           20.6           1.79
+Headphones         22      118           18.6           1.96
+Speaker            14       91           15.4           1.28
+Cooler             14       99           14.1           1.20
+
+Weak classifications to check: 0
+
+Q: What is the company's refund policy?
+[Manager -> Knowledge Agent]
+Relevant policy text:
+- Approved refunds take 5-7 business days. Duplicate charges must be reported with both transaction references. Refunds are issued through the original payment method. [Source: Billing_Policy.txt, chunk 1]
+
+Q: Which products should management investigate first?
+[Manager -> Recommendation Agent]
+Investigate first (ranked by defect complaint rate):
+1. Earbuds: defect rate 33.0%, revenue PKR 3,864,095
+2. Mouse: defect rate 20.6%, revenue PKR 2,322,195
+3. Headphones: defect rate 18.6%, revenue PKR 8,948,950
+
+Recommended actions:
+- Delivery (190 complaints): Track courier performance by city and warn customers of delays. Policy: "Karachi and Lahore deliveries take 2-4 business days. Islamabad, Multan and Peshawar deliveries take 3-6 business days. Delayed orders must be escalated to the ..." [Delivery_Policy.txt, chunk 1]
+- Product Defect (184 complaints): Inspect top defect products and raise it with suppliers. Policy: "Products with confirmed manufacturing defects reported within seven days of delivery qualify for replacement. After seven days, eligible products qualify for re..." [Warranty_Policy.txt, chunk 1]
+- Billing (102 complaints): Reconcile payments and speed up refunds. Policy: "Approved refunds take 5-7 business days. Duplicate charges must be reported with both transaction references. Refunds are issued through the original payment me..." [Billing_Policy.txt, chunk 1]
+- Order Fulfillment (85 complaints): Add a packing check before dispatch. Policy: "Missing or incorrect products must be reported within 48 hours of delivery. Customers must provide their order ID and photographs of the received items...." [Order_Fulfillment.txt, chunk 1]
+
+Q: Can a customer replace defective earbuds after five days?
+[Manager -> Knowledge Agent]
+Answer: Yes, if a manufacturing defect is confirmed. It is within the seven-day replacement window (counted from delivery). Accidental damage is excluded. [Source: Warranty_Policy.txt, chunk 1]
+
+Relevant policy text:
+- Customers can return unopened products within 14 days of delivery with valid proof of purchase. Opened earbuds cannot be returned for a change of mind. Defective products are covered under warranty policies. [Source: Return_Policy.txt, chunk 1]
+- Products with confirmed manufacturing defects reported within seven days of delivery qualify for replacement. After seven days, eligible products qualify for repair during their warranty period. Accidental damage is excluded. [Source: Warranty_Policy.txt, chunk 1]
+- product_id product_name category price_pkr 1 Fan Cooling 8500 2 Cooler Cooling 23500 3 Blender Kitchen 6400 4 Kettle Kitchen 4100 5 Air Fryer Kitchen 17200 6 Speaker Audio 5600 7 Earbuds Audio 3700 8 Headphones Audio 8900 9 Lamp Office 3200 10 Mouse Office 2300 11 Keyboard Office 4800 12 Webcam Office 7300 Audio products have a six-month warranty. All other products have a twelve-month warranty. [Source: Product_Catalog.txt, chunk 1]
+
+Q: Analyze customer complaints and recommend improvements based on company policies.
+[Manager -> Recommendation Agent]
+Investigate first (ranked by defect complaint rate):
+1. Earbuds: defect rate 33.0%, revenue PKR 3,864,095
+2. Mouse: defect rate 20.6%, revenue PKR 2,322,195
+3. Headphones: defect rate 18.6%, revenue PKR 8,948,950
+
+Recommended actions:
+- Delivery (190 complaints): Track courier performance by city and warn customers of delays. Policy: "Karachi and Lahore deliveries take 2-4 business days. Islamabad, Multan and Peshawar deliveries take 3-6 business days. Delayed orders must be escalated to the ..." [Delivery_Policy.txt, chunk 1]
+- Product Defect (184 complaints): Inspect top defect products and raise it with suppliers. Policy: "Products with confirmed manufacturing defects reported within seven days of delivery qualify for replacement. After seven days, eligible products qualify for re..." [Warranty_Policy.txt, chunk 1]
+- Billing (102 complaints): Reconcile payments and speed up refunds. Policy: "Approved refunds take 5-7 business days. Duplicate charges must be reported with both transaction references. Refunds are issued through the original payment me..." [Billing_Policy.txt, chunk 1]
+- Order Fulfillment (85 complaints): Add a packing check before dispatch. Policy: "Missing or incorrect products must be reported within 48 hours of delivery. Customers must provide their order ID and photographs of the received items...." [Order_Fulfillment.txt, chunk 1]
