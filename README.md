@@ -21,6 +21,8 @@ Outputs (in `outputs/`): classified_reviews.csv, charts (PNG), cleaning_report.t
 
 Optional: set ANTHROPIC_API_KEY for LLM-written answers (paid API). The project works without it.
 The first run downloads the embedding model, so it needs internet.
+##APP LINK
+https://retail-ai-gmw3b5tobj4fapoydgsq9n.streamlit.app/
 
 ## Design
 
